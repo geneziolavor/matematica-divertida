@@ -17,9 +17,14 @@ import {
   FaUserGraduate,
   FaLock,
   FaSave,
-  FaTimes
+  FaTimes,
+  FaFire,
+  FaStar,
+  FaBolt
 } from 'react-icons/fa';
 import { useAuth } from '@/context/AuthContext';
+import { useGamification } from '@/context/GamificationContext';
+import { GamificationHUD } from '@/components/GamificationUI';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -174,10 +179,35 @@ export default function Perfil() {
                 <span>{user.escola}</span>
               </div>
               {user.tipo === 'aluno' && (
-                <div className="flex items-center text-gray-700">
-                  <FaTrophy className="w-5 h-5 mr-3 text-[var(--primary)]" />
-                  <span>250 pontos</span>
-                </div>
+                <>
+                  <GamificationHUD />
+                  
+                  <div className="mt-6 pt-6 border-t border-gray-700">
+                    <h4 className="font-bold text-lg mb-4 flex items-center">
+                      <FaMedal className="mr-2 text-[var(--accent)]" /> Suas Conquistas
+                    </h4>
+                    <div className="grid grid-cols-4 gap-4">
+                      {[
+                        { icone: '🌱', nome: 'Iniciante', earned: true },
+                        { icone: '📚', nome: 'Aprendiz', earned: true },
+                        { icone: '⭐', nome: 'Estrela', earned: false },
+                        { icone: '🏆', nome: 'Mestre', earned: false },
+                      ].map((item, index) => (
+                        <div 
+                          key={index} 
+                          className={`flex flex-col items-center p-3 rounded-xl ${
+                            item.earned 
+                              ? 'bg-[var(--primary)]/20 border border-[var(--primary)]/30' 
+                              : 'bg-[var(--background-light)] border border-gray-700 opacity-50'
+                          }`}
+                        >
+                          <span className="text-2xl mb-1">{item.icone}</span>
+                          <span className="text-xs text-center">{item.nome}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </>
               )}
             </div>
             

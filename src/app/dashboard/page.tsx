@@ -17,9 +17,13 @@ import {
   FaUserGraduate,
   FaMedal,
   FaFileAlt,
-  FaCog
+  FaCog,
+  FaFire,
+  FaBolt
 } from 'react-icons/fa';
 import { useAuth } from '@/context/AuthContext';
+import { useGamification } from '@/context/GamificationContext';
+import { GamificationHUD } from '@/components/GamificationUI';
 
 // Dados fictícios de desafios
 const desafios = [
@@ -254,25 +258,11 @@ export default function Dashboard() {
           
           {user.tipo === 'aluno' && (
             <div className="card">
-              <h3 className="font-bold text-lg mb-4">Suas Estatísticas</h3>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-[var(--primary)]">{estatisticas.pontuacao}</div>
-                  <div className="text-sm text-gray-600">Pontos</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-[var(--primary)]">{estatisticas.desafiosCompletados}</div>
-                  <div className="text-sm text-gray-600">Desafios</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-[var(--primary)]">#{estatisticas.posicaoRanking}</div>
-                  <div className="text-sm text-gray-600">Ranking</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-[var(--primary)]">{estatisticas.medalhas}</div>
-                  <div className="text-sm text-gray-600">Medalhas</div>
-                </div>
-              </div>
+              <h3 className="font-bold text-lg mb-4 flex items-center">
+                <FaFire className="mr-2 text-[var(--accent)]" />
+                Seu Progresso
+              </h3>
+              <GamificationHUD />
             </div>
           )}
           

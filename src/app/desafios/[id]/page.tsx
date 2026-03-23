@@ -13,6 +13,7 @@ import {
   FaChalkboardTeacher 
 } from 'react-icons/fa';
 import { useAuth } from '@/context/AuthContext';
+import { useGamification } from '@/context/GamificationContext';
 
 type Alternativa = {
   id: string;
@@ -124,6 +125,7 @@ export default function DesafioPage() {
   const params = useParams();
   const router = useRouter();
   const { user, isLoading } = useAuth();
+  const { adicionarPontos, completarDesafio, verificarBadges } = useGamification();
   
   const [desafio, setDesafio] = useState<Desafio | null>(null);
   const [questaoAtual, setQuestaoAtual] = useState(0);
@@ -373,6 +375,14 @@ export default function DesafioPage() {
     const pontosTotal = Math.round((acertos / desafio.questoes.length) * desafio.pontos);
     setPontuacao(pontosTotal);
     
+    // Adicionar recompensas de gamificação
+    adicionarPontos(pontosTotal);
+    completarDesafio();
+    const novosBadges = verificarBadges();
+    if (novosBadges.length > 0) {
+      console.log('Novas badges conquistadas:', novosBadges.map(b => b.nome).join(', '));
+    }
+    
     try {
       // Salvar no banco de dados
       await fetch('/api/pontuacoes', {
@@ -430,7 +440,7 @@ export default function DesafioPage() {
       <div className="max-w-4xl mx-auto px-4 py-12 flex justify-center items-center min-h-[70vh]">
         <div className="text-center">
           <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-[var(--primary)] mx-auto mb-4"></div>
-          <p className="text-gray-600">Carregando desafio...</p>
+          <p className="text-[var(--text)]">Carregando desafio...</p>
         </div>
       </div>
     );
@@ -439,10 +449,10 @@ export default function DesafioPage() {
   if (!desafio) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-12">
-        <div className="card text-center">
+        <div className="card text-center bg-[var(--surface)]">
           <div className="text-5xl mb-4">😕</div>
-          <h1 className="text-2xl font-bold mb-4">Desafio não encontrado</h1>
-          <p className="text-gray-600 mb-6">O desafio que você está procurando não existe ou não está disponível.</p>
+          <h1 className="text-2xl font-bold mb-4 text-[var(--text)]">Desafio não encontrado</h1>
+          <p className="text-gray-400 mb-6">O desafio que você está procurando não existe ou não está disponível.</p>
           <Link href="/dashboard" className="btn-primary">
             Voltar para o Dashboard
           </Link>
@@ -456,14 +466,14 @@ export default function DesafioPage() {
     // Tela de início do desafio
     return (
       <div className="max-w-4xl mx-auto px-4 py-12">
-        <Link href="/desafios" className="flex items-center text-gray-600 hover:text-gray-900 mb-6">
+        <Link href="/desafios" className="flex items-center text-[var(--primary)] hover:text-[var(--primary)]/80 mb-6">
           <FaArrowLeft className="mr-2" /> Voltar para Desafios
         </Link>
         
-        <div className="card">
+        <div className="card bg-[var(--surface)]">
           <div className="mb-6">
-            <h1 className="text-2xl font-bold mb-2">{desafio.titulo}</h1>
-            <div className="flex items-center text-gray-600 mb-4">
+            <h1 className="text-2xl font-bold mb-2 text-[var(--text)]">{desafio.titulo}</h1>
+            <div className="flex items-center text-gray-400 mb-4 flex-wrap">
               <span className="flex items-center mr-4">
                 <FaStar className="text-[var(--accent)] mr-1" /> {desafio.nivel}
               </span>
@@ -479,12 +489,12 @@ export default function DesafioPage() {
                 </span>
               )}
             </div>
-            <p className="text-gray-600">{desafio.descricao}</p>
+            <p className="text-gray-400">{desafio.descricao}</p>
           </div>
           
-          <div className="bg-gray-100 p-4 rounded-lg mb-6">
-            <h2 className="font-bold mb-2">Instruções:</h2>
-            <ul className="list-disc list-inside text-gray-600 space-y-1">
+          <div className="bg-[var(--background)] p-4 rounded-lg mb-6 border border-[var(--border)]">
+            <h2 className="font-bold mb-2 text-[var(--text)]">Instruções:</h2>
+            <ul className="list-disc list-inside text-gray-400 space-y-1">
               <li>Este desafio contém {desafio.questoes.length} questões.</li>
               <li>Você tem {Math.floor(desafio.tempo / 60)} minutos para completar.</li>
               <li>Leia cada questão cuidadosamente antes de responder.</li>
@@ -516,48 +526,48 @@ export default function DesafioPage() {
     
     return (
       <div className="max-w-4xl mx-auto px-4 py-12">
-        <div className="card">
+        <div className="card bg-[var(--surface)]">
           <div className="text-center mb-8">
             <div className="text-5xl mb-4">
               {porcentagemAcertos >= 70 ? "🎉" : porcentagemAcertos >= 50 ? "👍" : "😕"}
             </div>
-            <h1 className="text-2xl font-bold mb-2">Desafio Concluído!</h1>
-            <p className="text-gray-600">Você completou o desafio "{desafio.titulo}"</p>
+            <h1 className="text-2xl font-bold mb-2 text-[var(--text)]">Desafio Concluído!</h1>
+            <p className="text-gray-400">Você completou o desafio "{desafio.titulo}"</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-            <div className="bg-gray-100 p-4 rounded-lg text-center">
-              <p className="text-gray-600 mb-1">Pontuação</p>
+            <div className="bg-[var(--background)] p-4 rounded-lg text-center border border-[var(--border)]">
+              <p className="text-gray-400 mb-1">Pontuação</p>
               <p className="text-2xl font-bold text-[var(--primary)]">{pontuacao} pontos</p>
             </div>
-            <div className="bg-gray-100 p-4 rounded-lg text-center">
-              <p className="text-gray-600 mb-1">Tempo</p>
+            <div className="bg-[var(--background)] p-4 rounded-lg text-center border border-[var(--border)]">
+              <p className="text-gray-400 mb-1">Tempo</p>
               <p className="text-2xl font-bold text-[var(--secondary)]">{formatarTempo(tempoCorrido)}</p>
             </div>
-            <div className="bg-gray-100 p-4 rounded-lg text-center">
-              <p className="text-gray-600 mb-1">Acertos</p>
+            <div className="bg-[var(--background)] p-4 rounded-lg text-center border border-[var(--border)]">
+              <p className="text-gray-400 mb-1">Acertos</p>
               <p className="text-2xl font-bold text-[var(--accent)]">{acertos}/{questoesTotal} ({porcentagemAcertos}%)</p>
             </div>
           </div>
           
           <div className="mb-8">
-            <h2 className="font-bold mb-4">Resumo das Questões</h2>
+            <h2 className="font-bold mb-4 text-[var(--text)]">Resumo das Questões</h2>
             <div className="space-y-3">
               {desafio.questoes.map((questao, index) => {
                 const respondido = respostas[index] !== undefined;
                 const correto = respostas[index] === questao.respostaCorreta;
                 
                 return (
-                  <div key={questao.id} className="flex items-center p-3 border rounded-lg">
+                  <div key={questao.id} className="flex items-center p-3 border rounded-lg border-[var(--border)]">
                     <div className={`w-8 h-8 rounded-full flex items-center justify-center mr-3 ${
-                      !respondido ? 'bg-gray-200' : (correto ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600')
+                      !respondido ? 'bg-[var(--background)]' : (correto ? 'bg-[var(--success)]/20 text-[var(--success)]' : 'bg-red-500/20 text-red-400')
                     }`}>
                       {!respondido ? (index + 1) : correto ? <FaCheck /> : <FaTimes />}
                     </div>
                     <div className="flex-1">
-                      <p className="font-medium">Questão {index + 1}</p>
+                      <p className="font-medium text-[var(--text)]">Questão {index + 1}</p>
                       {respondido && (
-                        <p className="text-sm text-gray-600">
+                        <p className="text-sm text-gray-400">
                           {correto ? 'Resposta correta' : `Resposta errada (correta: ${questao.respostaCorreta.toUpperCase()})`}
                         </p>
                       )}
@@ -588,7 +598,7 @@ export default function DesafioPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-12">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">{desafio.titulo}</h1>
+        <h1 className="text-2xl font-bold text-[var(--text)]">{desafio.titulo}</h1>
         <div className="flex items-center">
           <div className="bg-[var(--primary)] text-white px-3 py-1 rounded-lg flex items-center">
             <FaClock className="mr-2" />
@@ -597,19 +607,19 @@ export default function DesafioPage() {
         </div>
       </div>
       
-      <div className="mb-4 bg-gray-100 h-2 rounded-full overflow-hidden">
+      <div className="mb-4 bg-[var(--background)] h-2 rounded-full overflow-hidden">
         <div 
           className="bg-[var(--primary)] h-full"
           style={{ width: `${((questaoAtual + 1) / desafio.questoes.length) * 100}%` }}
         ></div>
       </div>
       
-      <div className="card mb-6">
+      <div className="card mb-6 bg-[var(--surface)]">
         <div className="mb-6">
           <span className="inline-block bg-[var(--primary)] text-white px-3 py-1 rounded-lg mb-4">
             Questão {questaoAtual + 1} de {desafio.questoes.length}
           </span>
-          <h2 className="text-xl font-medium mb-2">{questaoAtualObj.enunciado}</h2>
+          <h2 className="text-xl font-medium mb-2 text-[var(--text)]">{questaoAtualObj.enunciado}</h2>
         </div>
         
         <div className="space-y-3 mb-6">
@@ -619,7 +629,7 @@ export default function DesafioPage() {
               className={`w-full text-left p-4 border rounded-lg transition-colors ${
                 respostaSelecionada === alternativa.id 
                   ? 'bg-[var(--primary)] text-white border-[var(--primary)]'
-                  : 'hover:bg-gray-50'
+                  : 'bg-[var(--background)] border-[var(--border)] hover:bg-[var(--border)]'
               }`}
               onClick={() => selecionarResposta(alternativa.id)}
             >
@@ -656,7 +666,7 @@ export default function DesafioPage() {
                 ? 'bg-[var(--primary)] text-white'
                 : respostas[index] !== undefined
                 ? 'bg-[var(--accent)] text-white'
-                : 'bg-gray-200'
+                : 'bg-[var(--background)] border border-[var(--border)]'
             }`}
             onClick={() => setQuestaoAtual(index)}
           >

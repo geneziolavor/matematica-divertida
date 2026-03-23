@@ -10,7 +10,9 @@ import {
   FaSignInAlt, 
   FaUserGraduate,
   FaSignOutAlt,
-  FaChalkboardTeacher
+  FaChalkboardTeacher,
+  FaTrophy,
+  FaStar
 } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import { useAuth } from '@/context/AuthContext';
@@ -30,91 +32,101 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="bg-[var(--primary)] text-white shadow-md">
+    <nav className="bg-[var(--background-light)] border-b border-gray-800 text-white backdrop-blur-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">
-            <Link href="/" className="flex items-center">
-              <FaCalculator className="h-8 w-8 mr-3" />
+            <Link href="/" className="flex items-center group">
+              <div className="w-10 h-10 bg-gradient-to-br from-[var(--primary)] to-[var(--purple)] rounded-xl flex items-center justify-center mr-3 group-hover:scale-110 transition-transform">
+                <FaCalculator className="text-white" />
+              </div>
               <motion.span 
-                className="text-xl font-bold"
+                className="text-xl font-bold bg-gradient-to-r from-[var(--primary-light)] to-[var(--purple)] bg-clip-text text-transparent"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.2 }}
               >
-                Matemática Divertida
+                Math Quest
               </motion.span>
             </Link>
           </div>
           
           <div className="hidden md:block">
-            <div className="ml-10 flex items-center space-x-4">
-              <Link href="/" className="px-3 py-2 rounded-md text-sm font-medium hover:bg-[var(--secondary)] transition-colors">
+            <div className="ml-10 flex items-center space-x-2">
+              <Link href="/" className="px-4 py-2 rounded-lg text-sm font-medium hover:bg-[var(--primary)]/20 transition-colors">
                 Início
               </Link>
-              <Link href="/desafios" className="px-3 py-2 rounded-md text-sm font-medium hover:bg-[var(--secondary)] transition-colors">
+              <Link href="/desafios" className="px-4 py-2 rounded-lg text-sm font-medium hover:bg-[var(--primary)]/20 transition-colors flex items-center gap-2">
+                <FaStar className="text-xs" />
                 Desafios
               </Link>
-              <Link href="/ranking" className="px-3 py-2 rounded-md text-sm font-medium hover:bg-[var(--secondary)] transition-colors">
+              <Link href="/ranking" className="px-4 py-2 rounded-lg text-sm font-medium hover:bg-[var(--primary)]/20 transition-colors flex items-center gap-2">
+                <FaTrophy className="text-xs text-[var(--accent)]" />
                 Ranking
               </Link>
-              <Link href="/sobre" className="px-3 py-2 rounded-md text-sm font-medium hover:bg-[var(--secondary)] transition-colors">
+              <Link href="/sobre" className="px-4 py-2 rounded-lg text-sm font-medium hover:bg-[var(--primary)]/20 transition-colors">
                 Sobre
               </Link>
               
               {user ? (
-                <div className="relative">
+                <div className="relative ml-4">
                   <button 
                     onClick={() => setProfileOpen(!profileOpen)} 
-                    className="ml-4 flex items-center px-4 py-2 rounded-full bg-white text-[var(--primary)] font-bold hover:bg-opacity-90 transition-colors"
+                    className="ml-4 flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[var(--primary)] to-[var(--purple)] text-white font-bold hover:opacity-90 transition-all"
                   >
                     {user.tipo === 'professor' ? (
-                      <FaChalkboardTeacher className="mr-2" />
+                      <FaChalkboardTeacher className="text-sm" />
                     ) : (
-                      <FaUserGraduate className="mr-2" />
+                      <FaUserGraduate className="text-sm" />
                     )}
                     {user.nome.split(' ')[0]}
                   </button>
                   
                   {profileOpen && (
-                    <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-10">
-                      <div className="py-2 px-4 text-gray-700 border-b border-gray-200">
-                        <p className="text-sm font-medium">{user.nome}</p>
-                        <p className="text-xs text-gray-500 mt-1">
+                    <motion.div 
+                      className="absolute right-0 mt-2 w-56 bg-[var(--background-card)] rounded-xl shadow-xl border border-gray-700 z-10 overflow-hidden"
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                    >
+                      <div className="py-3 px-4 border-b border-gray-700">
+                        <p className="font-bold text-white">{user.nome}</p>
+                        <p className="text-xs text-[var(--text-muted)] mt-1">
                           {user.tipo === 'professor' ? 'Professor(a)' : 'Aluno(a)'} • {user.escola}
                         </p>
                       </div>
-                      <Link 
-                        href="/dashboard" 
-                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                      >
-                        Dashboard
-                      </Link>
-                      <Link 
-                        href="/perfil" 
-                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                      >
-                        Meu Perfil
-                      </Link>
-                      {user.tipo === 'professor' && (
+                      <div className="py-2">
                         <Link 
-                          href="/professor/gerenciar" 
-                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                          href="/dashboard" 
+                          className="block px-4 py-2 text-sm text-gray-300 hover:bg-[var(--primary)]/20 transition-colors"
                         >
-                          Gerenciar Alunos
+                          Dashboard
                         </Link>
-                      )}
+                        <Link 
+                          href="/perfil" 
+                          className="block px-4 py-2 text-sm text-gray-300 hover:bg-[var(--primary)]/20 transition-colors"
+                        >
+                          Meu Perfil
+                        </Link>
+                        {user.tipo === 'professor' && (
+                          <Link 
+                            href="/professor/gerenciar" 
+                            className="block px-4 py-2 text-sm text-gray-300 hover:bg-[var(--primary)]/20 transition-colors"
+                          >
+                            Gerenciar Alunos
+                          </Link>
+                        )}
+                      </div>
                       <button 
                         onClick={handleLogout}
-                        className="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100 border-t border-gray-200"
+                        className="w-full text-left px-4 py-3 text-sm text-red-400 hover:bg-red-500/10 border-t border-gray-700 transition-colors"
                       >
                         <FaSignOutAlt className="inline mr-2" /> Sair
                       </button>
-                    </div>
+                    </motion.div>
                   )}
                 </div>
               ) : (
-                <Link href="/login" className="ml-4 flex items-center px-4 py-2 rounded-full bg-white text-[var(--primary)] font-bold hover:bg-opacity-90 transition-colors">
+                <Link href="/login" className="ml-4 flex items-center px-5 py-2 rounded-full bg-gradient-to-r from-[var(--primary)] to-[var(--purple)] text-white font-bold hover:opacity-90 transition-all">
                   <FaSignInAlt className="mr-2" /> Entrar
                 </Link>
               )}
@@ -124,7 +136,7 @@ export default function Navbar() {
           <div className="md:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-md hover:bg-[var(--secondary)] transition-colors"
+              className="inline-flex items-center justify-center p-2 rounded-lg hover:bg-[var(--primary)]/20 transition-colors"
             >
               {isOpen ? <FaTimes className="h-6 w-6" /> : <FaBars className="h-6 w-6" />}
             </button>
@@ -141,56 +153,56 @@ export default function Navbar() {
           exit={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.3 }}
         >
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-            <Link href="/" className="block px-3 py-2 rounded-md text-base font-medium hover:bg-[var(--secondary)] transition-colors">
+          <div className="px-4 pt-2 pb-4 space-y-2">
+            <Link href="/" className="block px-4 py-3 rounded-lg text-base font-medium hover:bg-[var(--primary)]/20 transition-colors">
               Início
             </Link>
-            <Link href="/desafios" className="block px-3 py-2 rounded-md text-base font-medium hover:bg-[var(--secondary)] transition-colors">
+            <Link href="/desafios" className="block px-4 py-3 rounded-lg text-base font-medium hover:bg-[var(--primary)]/20 transition-colors">
               Desafios
             </Link>
-            <Link href="/ranking" className="block px-3 py-2 rounded-md text-base font-medium hover:bg-[var(--secondary)] transition-colors">
+            <Link href="/ranking" className="block px-4 py-3 rounded-lg text-base font-medium hover:bg-[var(--primary)]/20 transition-colors">
               Ranking
             </Link>
-            <Link href="/sobre" className="block px-3 py-2 rounded-md text-base font-medium hover:bg-[var(--secondary)] transition-colors">
+            <Link href="/sobre" className="block px-4 py-3 rounded-lg text-base font-medium hover:bg-[var(--primary)]/20 transition-colors">
               Sobre
             </Link>
             
             {user ? (
               <>
-                <div className="px-3 py-2 text-base font-medium border-t border-[var(--secondary)] mt-2 pt-4">
-                  <div className="flex items-center">
+                <div className="px-4 py-3 text-base font-medium border-t border-gray-700 mt-2 pt-4">
+                  <div className="flex items-center gap-2">
                     {user.tipo === 'professor' ? (
-                      <FaChalkboardTeacher className="mr-2" />
+                      <FaChalkboardTeacher className="text-[var(--primary)]" />
                     ) : (
-                      <FaUserGraduate className="mr-2" />
+                      <FaUserGraduate className="text-[var(--primary)]" />
                     )}
-                    <span>{user.nome}</span>
+                    <span className="font-bold">{user.nome}</span>
                   </div>
-                  <p className="text-xs opacity-80 mt-1">
+                  <p className="text-xs text-[var(--text-muted)] mt-1">
                     {user.tipo === 'professor' ? 'Professor(a)' : 'Aluno(a)'} • {user.escola}
                   </p>
                 </div>
                 
-                <Link href="/dashboard" className="block px-3 py-2 rounded-md text-base font-medium hover:bg-[var(--secondary)] transition-colors">
+                <Link href="/dashboard" className="block px-4 py-3 rounded-lg text-base font-medium hover:bg-[var(--primary)]/20 transition-colors">
                   Dashboard
                 </Link>
-                <Link href="/perfil" className="block px-3 py-2 rounded-md text-base font-medium hover:bg-[var(--secondary)] transition-colors">
+                <Link href="/perfil" className="block px-4 py-3 rounded-lg text-base font-medium hover:bg-[var(--primary)]/20 transition-colors">
                   Meu Perfil
                 </Link>
                 {user.tipo === 'professor' && (
-                  <Link href="/professor/gerenciar" className="block px-3 py-2 rounded-md text-base font-medium hover:bg-[var(--secondary)] transition-colors">
+                  <Link href="/professor/gerenciar" className="block px-4 py-3 rounded-lg text-base font-medium hover:bg-[var(--primary)]/20 transition-colors">
                     Gerenciar Alunos
                   </Link>
                 )}
                 <button 
                   onClick={handleLogout}
-                  className="w-full text-left mt-2 block px-3 py-2 rounded-md text-base font-medium hover:bg-red-700 transition-colors"
+                  className="w-full text-left mt-2 block px-4 py-3 rounded-lg text-base font-medium hover:bg-red-500/20 transition-colors text-red-400"
                 >
                   <FaSignOutAlt className="inline mr-2" /> Sair
                 </button>
               </>
             ) : (
-              <Link href="/login" className="flex items-center px-3 py-2 rounded-md text-base font-medium hover:bg-[var(--secondary)] transition-colors">
+              <Link href="/login" className="flex items-center px-4 py-3 rounded-lg text-base font-medium hover:bg-[var(--primary)]/20 transition-colors">
                 <FaSignInAlt className="mr-2" /> Entrar
               </Link>
             )}

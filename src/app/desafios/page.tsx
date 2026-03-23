@@ -12,7 +12,8 @@ import {
   FaRegClock,
   FaFilter,
   FaChalkboardTeacher,
-  FaPlus
+  FaPlus,
+  FaBolt
 } from 'react-icons/fa';
 import { useAuth } from '@/context/AuthContext';
 
@@ -230,19 +231,25 @@ export default function Desafios() {
 
       {/* Destaque para Operações Matemáticas */}
       <div className="mb-8">
-        <div className="bg-gradient-to-r from-[var(--primary)] to-[var(--accent)] rounded-lg shadow-lg p-6 text-white">
-          <div className="flex items-center justify-between">
+        <div className="card glow-primary p-6 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[var(--primary)] to-[var(--purple)] opacity-10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+          <div className="flex items-center justify-between relative z-10">
             <div className="flex items-start space-x-4">
-              <div className="hidden sm:block">
-                <FaCalculator size={40} className="mt-1" />
+              <div className="hidden sm:block w-16 h-16 bg-gradient-to-br from-[var(--primary)] to-[var(--purple)] rounded-2xl flex items-center justify-center text-white text-2xl">
+                <FaCalculator />
               </div>
               <div>
-                <h2 className="text-xl font-bold mb-2">Novo! Desafio de Operações Matemáticas</h2>
-                <p className="mb-4">
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="px-3 py-1 bg-[var(--accent)]/20 text-[var(--accent)] text-xs font-bold rounded-full">NOVO</span>
+                  <span className="px-3 py-1 bg-[var(--purple)]/20 text-[var(--purple)] text-xs font-bold rounded-full">DESAFIO</span>
+                </div>
+                <h2 className="text-xl font-bold mb-2">Desafio de Operações Matemáticas</h2>
+                <p className="text-[var(--text-muted)] mb-4">
                   Pratique adição, subtração, multiplicação e divisão em um desafio interativo e cronometrado.
-                  Teste suas habilidades matemáticas e melhore sua velocidade de cálculo!
+                  Teste suas habilidades e melhore sua velocidade de cálculo!
                 </p>
-                <Link href="/desafios/operacoes" className="inline-block bg-white text-[var(--primary)] font-bold px-6 py-2 rounded-lg hover:bg-opacity-90 transition">
+                <Link href="/desafios/operacoes" className="btn-primary inline-flex items-center">
+                  <FaBolt className="mr-2" />
                   Iniciar Desafio
                 </Link>
               </div>

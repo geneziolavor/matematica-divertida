@@ -115,12 +115,12 @@ export default function AdicionarAluno() {
       <div className="card mb-8">
         <h1 className="text-2xl font-bold mb-6 text-[var(--text)]">Adicionar Alunos</h1>
         
-        <div className="flex border-b border-gray-200 mb-6">
+        <div className="flex border-b border-[var(--border)] mb-6">
           <button
             className={`py-3 px-4 font-medium border-b-2 -mb-px transition-colors ${
               metodo === 'manual' 
                 ? 'border-[var(--primary)] text-[var(--primary)]' 
-                : 'border-transparent text-gray-500 hover:text-gray-700'
+                : 'border-transparent text-gray-500 hover:text-gray-400'
             }`}
             onClick={() => setMetodo('manual')}
           >
@@ -131,7 +131,7 @@ export default function AdicionarAluno() {
             className={`py-3 px-4 font-medium border-b-2 -mb-px transition-colors ${
               metodo === 'convite' 
                 ? 'border-[var(--primary)] text-[var(--primary)]' 
-                : 'border-transparent text-gray-500 hover:text-gray-700'
+                : 'border-transparent text-gray-500 hover:text-gray-400'
             }`}
             onClick={() => setMetodo('convite')}
           >
@@ -143,7 +143,7 @@ export default function AdicionarAluno() {
         {metodo === 'manual' ? (
           <div>
             {submitSuccess && alunoCriado && (
-              <div className="mb-6 p-4 bg-green-100 text-green-700 rounded-md flex items-start">
+              <div className="mb-6 p-4 bg-[var(--success)]/20 text-[var(--success)] rounded-md flex items-start border border-[var(--success)]/30">
                 <FaCheckCircle className="mt-1 mr-3 flex-shrink-0" />
                 <div>
                   <p className="font-medium">Aluno adicionado com sucesso!</p>
@@ -156,14 +156,14 @@ export default function AdicionarAluno() {
             )}
             
             {submitError && (
-              <div className="mb-6 p-4 bg-red-100 text-red-700 rounded-md">
+              <div className="mb-6 p-4 bg-red-500/20 text-red-400 rounded-md border border-red-500/30">
                 {submitError}
               </div>
             )}
             
             <form onSubmit={handleSubmit(onSubmit)}>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="nome">
+                <label className="block text-sm font-medium text-[var(--text)] mb-1" htmlFor="nome">
                   Nome Completo
                 </label>
                 <div className="relative">
@@ -174,17 +174,17 @@ export default function AdicionarAluno() {
                     id="nome"
                     type="text"
                     {...register('nome')}
-                    className="pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent"
+                    className="pl-10 w-full p-3 bg-[var(--background)] border border-[var(--border)] rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent text-[var(--text)] placeholder:text-gray-500"
                     placeholder="Nome do aluno"
                   />
                 </div>
                 {errors.nome && (
-                  <p className="text-red-500 text-sm mt-1">{errors.nome.message}</p>
+                  <p className="text-red-400 text-sm mt-1">{errors.nome.message}</p>
                 )}
               </div>
               
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="email">
+                <label className="block text-sm font-medium text-[var(--text)] mb-1" htmlFor="email">
                   Email
                 </label>
                 <div className="relative">
@@ -195,17 +195,17 @@ export default function AdicionarAluno() {
                     id="email"
                     type="email"
                     {...register('email')}
-                    className="pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent"
+                    className="pl-10 w-full p-3 bg-[var(--background)] border border-[var(--border)] rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent text-[var(--text)] placeholder:text-gray-500"
                     placeholder="email.do.aluno@exemplo.com"
                   />
                 </div>
                 {errors.email && (
-                  <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
+                  <p className="text-red-400 text-sm mt-1">{errors.email.message}</p>
                 )}
               </div>
               
               <div className="mb-6">
-                <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="escola">
+                <label className="block text-sm font-medium text-[var(--text)] mb-1" htmlFor="escola">
                   Escola
                 </label>
                 <div className="relative">
@@ -216,12 +216,12 @@ export default function AdicionarAluno() {
                     id="escola"
                     type="text"
                     {...register('escola')}
-                    className="pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent"
+                    className="pl-10 w-full p-3 bg-[var(--background)] border border-[var(--border)] rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent text-[var(--text)] placeholder:text-gray-500"
                     placeholder="Nome da escola"
                   />
                 </div>
                 {errors.escola && (
-                  <p className="text-red-500 text-sm mt-1">{errors.escola.message}</p>
+                  <p className="text-red-400 text-sm mt-1">{errors.escola.message}</p>
                 )}
               </div>
               
@@ -233,7 +233,7 @@ export default function AdicionarAluno() {
                   <FaUserPlus className="mr-2" /> Adicionar Aluno
                 </button>
                 
-                <p className="text-sm text-gray-500 mt-4">
+                <p className="text-sm text-gray-400 mt-4">
                   Uma senha temporária será gerada e enviada para o email do aluno
                 </p>
               </div>
@@ -241,25 +241,25 @@ export default function AdicionarAluno() {
           </div>
         ) : (
           <div className="text-center py-6">
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[var(--accent)] bg-opacity-20 text-[var(--primary)] mb-6">
+            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[var(--accent)]/20 text-[var(--primary)] mb-6">
               <FaUserGraduate size={32} />
             </div>
             
-            <h2 className="text-xl font-bold mb-2">Convide Alunos</h2>
-            <p className="text-gray-600 mb-6 max-w-lg mx-auto">
+            <h2 className="text-xl font-bold mb-2 text-[var(--text)]">Convide Alunos</h2>
+            <p className="text-gray-400 mb-6 max-w-lg mx-auto">
               Compartilhe este link com seus alunos. Quando eles clicarem, serão direcionados para a página de registro com os campos de escola e tipo pré-preenchidos.
             </p>
             
-            <div className="bg-gray-50 p-4 rounded-lg flex items-center justify-between mb-6 max-w-lg mx-auto">
-              <div className="truncate text-sm text-gray-600 flex-grow text-left">
+            <div className="bg-[var(--background)] p-4 rounded-lg flex items-center justify-between mb-6 max-w-lg mx-auto border border-[var(--border)]">
+              <div className="truncate text-sm text-gray-400 flex-grow text-left">
                 {linkConvite}
               </div>
               <button 
                 onClick={copiarLink}
-                className="ml-4 flex-shrink-0 p-2 bg-white rounded border border-gray-200 hover:bg-gray-50 transition-colors"
+                className="ml-4 flex-shrink-0 p-2 bg-[var(--surface)] rounded border border-[var(--border)] hover:bg-[var(--border)] transition-colors"
               >
                 {linkCopiado ? (
-                  <FaCheckCircle className="text-green-500" />
+                  <FaCheckCircle className="text-[var(--success)]" />
                 ) : (
                   <FaCopy className="text-gray-500" />
                 )}
@@ -267,7 +267,7 @@ export default function AdicionarAluno() {
             </div>
             
             {linkCopiado && (
-              <p className="text-green-600 mb-4">Link copiado para a área de transferência!</p>
+              <p className="text-[var(--success)] mb-4">Link copiado para a área de transferência!</p>
             )}
             
             <div className="flex flex-col items-center">
@@ -286,7 +286,7 @@ export default function AdicionarAluno() {
                 )}
               </button>
               
-              <p className="text-xs text-gray-500 mt-4">
+              <p className="text-xs text-gray-400 mt-4">
                 Os alunos serão automaticamente vinculados à sua turma quando se registrarem usando este link
               </p>
             </div>
@@ -294,41 +294,41 @@ export default function AdicionarAluno() {
         )}
       </div>
       
-      <div className="card">
-        <h2 className="text-xl font-bold mb-4">Dicas para adicionar alunos</h2>
+      <div className="card bg-[var(--surface)]">
+        <h2 className="text-xl font-bold mb-4 text-[var(--text)]">Dicas para adicionar alunos</h2>
         
         <div className="space-y-4">
           <div className="flex items-start">
-            <div className="mr-3 w-8 h-8 rounded-full bg-[var(--primary)] bg-opacity-10 flex items-center justify-center text-[var(--primary)]">
+            <div className="mr-3 w-8 h-8 rounded-full bg-[var(--primary)]/20 flex items-center justify-center text-[var(--primary)]">
               1
             </div>
             <div>
-              <h3 className="font-medium">Adição manual</h3>
-              <p className="text-sm text-gray-600">
+              <h3 className="font-medium text-[var(--text)]">Adição manual</h3>
+              <p className="text-sm text-gray-400">
                 Use quando você precisa adicionar um pequeno número de alunos. Uma senha temporária é enviada por email.
               </p>
             </div>
           </div>
           
           <div className="flex items-start">
-            <div className="mr-3 w-8 h-8 rounded-full bg-[var(--primary)] bg-opacity-10 flex items-center justify-center text-[var(--primary)]">
+            <div className="mr-3 w-8 h-8 rounded-full bg-[var(--primary)]/20 flex items-center justify-center text-[var(--primary)]">
               2
             </div>
             <div>
-              <h3 className="font-medium">Link de convite</h3>
-              <p className="text-sm text-gray-600">
+              <h3 className="font-medium text-[var(--text)]">Link de convite</h3>
+              <p className="text-sm text-gray-400">
                 Ideal para turmas grandes. Compartilhe o link com seus alunos e eles poderão se registrar por conta própria.
               </p>
             </div>
           </div>
           
           <div className="flex items-start">
-            <div className="mr-3 w-8 h-8 rounded-full bg-[var(--primary)] bg-opacity-10 flex items-center justify-center text-[var(--primary)]">
+            <div className="mr-3 w-8 h-8 rounded-full bg-[var(--primary)]/20 flex items-center justify-center text-[var(--primary)]">
               3
             </div>
             <div>
-              <h3 className="font-medium">Organização</h3>
-              <p className="text-sm text-gray-600">
+              <h3 className="font-medium text-[var(--text)]">Organização</h3>
+              <p className="text-sm text-gray-400">
                 Todos os alunos adicionados estarão disponíveis na sua lista de alunos no dashboard.
               </p>
             </div>

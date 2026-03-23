@@ -180,7 +180,7 @@ export default function GerenciarAlunos() {
       <div className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 flex justify-center items-center min-h-[60vh]">
         <div className="text-center">
           <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-[var(--primary)] mx-auto mb-4"></div>
-          <p className="text-gray-600">Carregando...</p>
+          <p className="text-[var(--text)]">Carregando...</p>
         </div>
       </div>
     );
@@ -199,13 +199,13 @@ export default function GerenciarAlunos() {
       </div>
       
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">Gerenciar Alunos</h1>
+        <h1 className="text-2xl font-bold text-[var(--text)]">Gerenciar Alunos</h1>
         <Link href="/professor/alunos/adicionar" className="btn-primary flex items-center">
           <FaPlus className="mr-2" /> Adicionar Aluno
         </Link>
       </div>
       
-      <div className="card mb-6">
+      <div className="card mb-6 bg-[var(--surface)]">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4">
           {/* Barra de pesquisa */}
           <div className="relative w-full md:w-96">
@@ -216,19 +216,19 @@ export default function GerenciarAlunos() {
               type="text"
               value={pesquisa}
               onChange={(e) => setPesquisa(e.target.value)}
-              className="pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent"
+              className="pl-10 w-full p-3 bg-[var(--background)] border border-[var(--border)] rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent text-[var(--text)]"
               placeholder="Pesquisar alunos..."
             />
           </div>
           
           {/* Estatísticas */}
           <div className="flex gap-4">
-            <div className="bg-[var(--primary)] bg-opacity-10 p-3 rounded-lg">
-              <div className="text-sm text-gray-600">Total de Alunos</div>
+            <div className="bg-[var(--primary)]/10 p-3 rounded-lg">
+              <div className="text-sm text-gray-400">Total de Alunos</div>
               <div className="text-xl font-bold text-[var(--primary)]">{alunos.length}</div>
             </div>
-            <div className="bg-[var(--accent)] bg-opacity-10 p-3 rounded-lg">
-              <div className="text-sm text-gray-600">Média de Pontos</div>
+            <div className="bg-[var(--accent)]/10 p-3 rounded-lg">
+              <div className="text-sm text-gray-400">Média de Pontos</div>
               <div className="text-xl font-bold text-[var(--accent)]">
                 {alunos.length > 0 
                   ? Math.round(alunos.reduce((acc, aluno) => acc + aluno.pontuacao, 0) / alunos.length) 
@@ -239,62 +239,62 @@ export default function GerenciarAlunos() {
         </div>
         
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+          <table className="min-w-full divide-y divide-[var(--border)]">
+            <thead className="bg-[var(--background)]">
               <tr>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
                   <button 
                     className="flex items-center cursor-pointer"
                     onClick={() => alternarOrdenacao('nome')}
                   >
-                    Aluno
+                    <span className="text-[var(--text)]">Aluno</span>
                     {renderSortIcon('nome')}
                   </button>
                 </th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
                   <button 
                     className="flex items-center cursor-pointer"
                     onClick={() => alternarOrdenacao('pontuacao')}
                   >
-                    Pontuação
+                    <span className="text-[var(--text)]">Pontuação</span>
                     {renderSortIcon('pontuacao')}
                   </button>
                 </th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
                   <button 
                     className="flex items-center cursor-pointer"
                     onClick={() => alternarOrdenacao('desafiosCompletados')}
                   >
-                    Desafios
+                    <span className="text-[var(--text)]">Desafios</span>
                     {renderSortIcon('desafiosCompletados')}
                   </button>
                 </th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
                   <button 
                     className="flex items-center cursor-pointer"
                     onClick={() => alternarOrdenacao('ultimoAcesso')}
                   >
-                    Último Acesso
+                    <span className="text-[var(--text)]">Último Acesso</span>
                     {renderSortIcon('ultimoAcesso')}
                   </button>
                 </th>
-                <th scope="col" className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Ações
+                <th scope="col" className="px-6 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">
+                  <span className="text-[var(--text)]">Ações</span>
                 </th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
+            <tbody className="bg-[var(--surface)] divide-y divide-[var(--border)]">
               {alunosFiltrados.length > 0 ? (
                 alunosFiltrados.map((aluno) => (
-                  <tr key={aluno.id} className="hover:bg-gray-50">
+                  <tr key={aluno.id} className="hover:bg-[var(--background)]">
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
                         <div className="w-8 h-8 rounded-full bg-[var(--primary)] text-white flex items-center justify-center mr-3">
                           <FaUserGraduate />
                         </div>
                         <div>
-                          <div className="font-medium text-gray-900">{aluno.nome}</div>
-                          <div className="text-sm text-gray-500 flex items-center">
+                          <div className="font-medium text-[var(--text)]">{aluno.nome}</div>
+                          <div className="text-sm text-gray-400 flex items-center">
                             <FaEnvelope className="mr-1" /> {aluno.email}
                           </div>
                         </div>
@@ -302,7 +302,7 @@ export default function GerenciarAlunos() {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm font-bold text-[var(--primary)]">{aluno.pontuacao} pontos</div>
-                      <div className="w-full bg-gray-200 rounded-full h-1.5 mt-1">
+                      <div className="w-full bg-[var(--background)] rounded-full h-1.5 mt-1">
                         <div 
                           className="bg-[var(--primary)] h-1.5 rounded-full" 
                           style={{ width: `${Math.min(100, (aluno.pontuacao / 500) * 100)}%` }}
@@ -310,30 +310,30 @@ export default function GerenciarAlunos() {
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-gray-900">{aluno.desafiosCompletados} completados</div>
+                      <div className="text-sm text-[var(--text)]">{aluno.desafiosCompletados} completados</div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-gray-900">{aluno.ultimoAcesso}</div>
+                      <div className="text-sm text-[var(--text)]">{aluno.ultimoAcesso}</div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                       <div className="flex justify-end space-x-2">
                         <Link 
                           href={`/professor/alunos/${aluno.id}`}
-                          className="text-[var(--primary)] hover:text-[var(--secondary)] px-2 py-1 rounded hover:bg-gray-100"
+                          className="text-[var(--primary)] hover:text-[var(--secondary)] px-2 py-1 rounded hover:bg-[var(--background)]"
                           title="Ver Detalhes"
                         >
                           <FaEye />
                         </Link>
                         <Link 
                           href={`/professor/relatorios/aluno/${aluno.id}`}
-                          className="text-[var(--accent)] hover:text-[var(--accent-dark)] px-2 py-1 rounded hover:bg-gray-100"
+                          className="text-[var(--accent)] hover:text-[var(--accent-dark)] px-2 py-1 rounded hover:bg-[var(--background)]"
                           title="Ver Relatório"
                         >
                           <FaChartLine />
                         </Link>
                         <div className="relative group">
                           <button 
-                            className="text-gray-500 hover:text-gray-700 px-2 py-1 rounded hover:bg-gray-100"
+                            className="text-gray-500 hover:text-gray-400 px-2 py-1 rounded hover:bg-[var(--background)]"
                             title="Mais Opções"
                           >
                             <FaEllipsisV />
@@ -345,7 +345,7 @@ export default function GerenciarAlunos() {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={5} className="px-6 py-8 text-center text-gray-500">
+                  <td colSpan={5} className="px-6 py-8 text-center text-gray-400">
                     {pesquisa ? (
                       <>
                         <p>Nenhum aluno encontrado para a pesquisa "{pesquisa}".</p>
@@ -373,40 +373,40 @@ export default function GerenciarAlunos() {
       </div>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="card">
-          <h2 className="font-bold text-lg mb-4">Dicas de Gerenciamento</h2>
+        <div className="card bg-[var(--surface)]">
+          <h2 className="font-bold text-lg mb-4 text-[var(--text)]">Dicas de Gerenciamento</h2>
           <div className="space-y-4">
-            <div className="p-3 border-l-4 border-[var(--primary)] bg-gray-50">
-              <h3 className="font-medium">Adicione alunos facilmente</h3>
-              <p className="text-sm text-gray-600">
+            <div className="p-3 border-l-4 border-[var(--primary)] bg-[var(--background)] rounded-r">
+              <h3 className="font-medium text-[var(--text)]">Adicione alunos facilmente</h3>
+              <p className="text-sm text-gray-400">
                 Use o link de convite para adicionar vários alunos de uma vez ou adicione manualmente para mais controle.
               </p>
             </div>
-            <div className="p-3 border-l-4 border-[var(--primary)] bg-gray-50">
-              <h3 className="font-medium">Monitore o progresso</h3>
-              <p className="text-sm text-gray-600">
+            <div className="p-3 border-l-4 border-[var(--primary)] bg-[var(--background)] rounded-r">
+              <h3 className="font-medium text-[var(--text)]">Monitore o progresso</h3>
+              <p className="text-sm text-gray-400">
                 Acompanhe o desempenho dos alunos através dos relatórios detalhados disponíveis.
               </p>
             </div>
-            <div className="p-3 border-l-4 border-[var(--primary)] bg-gray-50">
-              <h3 className="font-medium">Customize desafios</h3>
-              <p className="text-sm text-gray-600">
+            <div className="p-3 border-l-4 border-[var(--primary)] bg-[var(--background)] rounded-r">
+              <h3 className="font-medium text-[var(--text)]">Customize desafios</h3>
+              <p className="text-sm text-gray-400">
                 Crie desafios personalizados para atender às necessidades específicas da sua turma.
               </p>
             </div>
           </div>
         </div>
         
-        <div className="card">
-          <h2 className="font-bold text-lg mb-4">Ações Rápidas</h2>
+        <div className="card bg-[var(--surface)]">
+          <h2 className="font-bold text-lg mb-4 text-[var(--text)]">Ações Rápidas</h2>
           <div className="grid grid-cols-1 gap-3">
             <Link href="/professor/alunos/adicionar" className="btn-secondary flex items-center justify-center">
               <FaPlus className="mr-2" /> Adicionar Novo Aluno
             </Link>
-            <Link href="/desafios" className="border border-gray-300 py-2 px-4 rounded-lg hover:bg-gray-50 flex items-center justify-center">
+            <Link href="/desafios" className="border border-[var(--border)] bg-[var(--background)] py-2 px-4 rounded-lg hover:bg-[var(--border)] flex items-center justify-center text-[var(--text)]">
               <FaTrophy className="mr-2 text-[var(--accent)]" /> Gerenciar Desafios
             </Link>
-            <Link href="/professor/relatorios" className="border border-gray-300 py-2 px-4 rounded-lg hover:bg-gray-50 flex items-center justify-center">
+            <Link href="/professor/relatorios" className="border border-[var(--border)] bg-[var(--background)] py-2 px-4 rounded-lg hover:bg-[var(--border)] flex items-center justify-center text-[var(--text)]">
               <FaChartLine className="mr-2 text-[var(--primary)]" /> Ver Relatórios da Turma
             </Link>
           </div>

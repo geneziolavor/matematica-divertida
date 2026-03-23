@@ -257,67 +257,67 @@ export default function DesafioOperacoes() {
   
   // Renderização do componente
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-100 to-purple-100">
+    <div className="min-h-screen bg-[var(--background)]">
       <div className="container mx-auto px-4 py-8">
         {/* Cabeçalho */}
         <div className="mb-6 flex items-center justify-between">
-          <Link href="/desafios" className="flex items-center text-blue-600 hover:text-blue-800">
+          <Link href="/desafios" className="flex items-center text-[var(--primary)] hover:text-[var(--primary)]/80">
             <FaArrowLeft className="mr-2" />
             <span>Voltar aos desafios</span>
           </Link>
-          <div className="flex items-center text-gray-700">
-            <FaClock className="mr-2 text-blue-600" />
+          <div className="flex items-center text-[var(--text)]">
+            <FaClock className="mr-2 text-[var(--primary)]" />
             <span className="font-mono text-lg font-bold">{formatarTempo(timer)}</span>
           </div>
         </div>
 
         {/* Título */}
-        <h1 className="mb-8 text-center text-3xl font-bold text-indigo-700 md:text-4xl">
+        <h1 className="mb-8 text-center text-3xl font-bold text-[var(--primary)] md:text-4xl">
           Desafio de Operações Matemáticas
         </h1>
 
         {carregando ? (
           <div className="flex h-64 items-center justify-center">
-            <div className="h-16 w-16 animate-spin rounded-full border-b-4 border-t-4 border-blue-600"></div>
+            <div className="h-16 w-16 animate-spin rounded-full border-b-4 border-t-4 border-[var(--primary)]"></div>
           </div>
         ) : desafioCompleto ? (
           /* Tela de conclusão do desafio */
-          <div className="rounded-xl bg-white p-6 shadow-lg">
+          <div className="rounded-xl bg-[var(--surface)] p-6 shadow-lg border border-[var(--border)]">
             <div className="mb-6 text-center">
               <div className="mb-4 flex justify-center">
-                <div className="inline-flex h-20 w-20 items-center justify-center rounded-full bg-green-100">
+                <div className="inline-flex h-20 w-20 items-center justify-center rounded-full bg-[var(--success)]/20">
                   <FaStar className="h-10 w-10 text-yellow-500" />
                 </div>
               </div>
-              <h2 className="mb-2 text-2xl font-bold text-indigo-700">Parabéns!</h2>
-              <p className="text-lg text-gray-700">Você completou o desafio de operações matemáticas!</p>
+              <h2 className="mb-2 text-2xl font-bold text-[var(--primary)]">Parabéns!</h2>
+              <p className="text-lg text-[var(--text)]">Você completou o desafio de operações matemáticas!</p>
             </div>
 
-            <div className="mb-6 space-y-4 rounded-lg bg-indigo-50 p-4">
-              <div className="flex justify-between border-b border-indigo-100 pb-2">
-                <span className="font-medium">Respostas corretas:</span>
-                <span className="font-bold text-green-600">{respostasCorretas} / 20</span>
+            <div className="mb-6 space-y-4 rounded-lg bg-[var(--background)] p-4 border border-[var(--border)]">
+              <div className="flex justify-between border-b border-[var(--border)] pb-2">
+                <span className="font-medium text-[var(--text)]">Respostas corretas:</span>
+                <span className="font-bold text-[var(--success)]">{respostasCorretas} / 20</span>
               </div>
-              <div className="flex justify-between border-b border-indigo-100 pb-2">
-                <span className="font-medium">Pontuação:</span>
-                <span className="font-bold text-blue-600">{pontuacao} pontos</span>
+              <div className="flex justify-between border-b border-[var(--border)] pb-2">
+                <span className="font-medium text-[var(--text)]">Pontuação:</span>
+                <span className="font-bold text-[var(--primary)]">{pontuacao} pontos</span>
               </div>
               <div className="flex justify-between">
-                <span className="font-medium">Tempo total:</span>
-                <span className="font-mono font-bold text-purple-600">{formatarTempo(timer)}</span>
+                <span className="font-medium text-[var(--text)]">Tempo total:</span>
+                <span className="font-mono font-bold text-[var(--accent)]">{formatarTempo(timer)}</span>
               </div>
             </div>
 
             <div className="flex flex-col space-y-4">
               <button
                 onClick={iniciarDesafio}
-                className="w-full rounded-lg bg-indigo-600 py-3 text-lg font-semibold text-white transition-all hover:bg-indigo-700 focus:ring-4 focus:ring-indigo-300"
+                className="w-full rounded-lg bg-[var(--primary)] py-3 text-lg font-semibold text-white transition-all hover:bg-[var(--primary)]/80"
               >
                 Jogar novamente
               </button>
               <Link
                 href="/desafios"
-                className="w-full rounded-lg border border-gray-300 bg-white py-3 text-center text-lg font-semibold text-gray-700 transition-all hover:bg-gray-50 focus:ring-4 focus:ring-gray-200"
+                className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] py-3 text-center text-lg font-semibold text-[var(--text)] transition-all hover:bg-[var(--background)]"
               >
                 Voltar aos desafios
               </Link>
@@ -325,8 +325,8 @@ export default function DesafioOperacoes() {
           </div>
         ) : !desafioIniciado ? (
           /* Tela inicial para selecionar dificuldade */
-          <div className="rounded-xl bg-white p-6 shadow-lg">
-            <h2 className="mb-6 text-center text-2xl font-bold text-indigo-700">Escolha a dificuldade</h2>
+          <div className="rounded-xl bg-[var(--surface)] p-6 shadow-lg border border-[var(--border)]">
+            <h2 className="mb-6 text-center text-2xl font-bold text-[var(--primary)]">Escolha a dificuldade</h2>
             
             <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-3">
               {(['facil', 'medio', 'dificil'] as Dificuldade[]).map((nivel) => (
@@ -335,8 +335,8 @@ export default function DesafioOperacoes() {
                   onClick={() => setDificuldade(nivel)}
                   className={`rounded-lg px-6 py-4 text-lg font-bold transition-all ${
                     dificuldade === nivel
-                      ? 'bg-indigo-600 text-white ring-4 ring-indigo-300'
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                      ? 'bg-[var(--primary)] text-white ring-4 ring-[var(--primary)]/30'
+                      : 'bg-[var(--background)] text-[var(--text)] hover:bg-[var(--border)]'
                   }`}
                 >
                   {nivel === 'facil' ? 'Fácil' : nivel === 'medio' ? 'Médio' : 'Difícil'}
@@ -344,8 +344,8 @@ export default function DesafioOperacoes() {
               ))}
             </div>
             
-            <div className="mb-6 rounded-lg bg-blue-50 p-4 text-sm text-gray-700">
-              <h3 className="mb-2 font-bold text-blue-700">Detalhes da dificuldade:</h3>
+            <div className="mb-6 rounded-lg bg-[var(--primary)]/10 p-4 text-sm text-[var(--text)] border border-[var(--primary)]/20">
+              <h3 className="mb-2 font-bold text-[var(--primary)]">Detalhes da dificuldade:</h3>
               {dificuldade === 'facil' && (
                 <p>Números de 1 a 10 com operações de adição e subtração.</p>
               )}
@@ -359,23 +359,23 @@ export default function DesafioOperacoes() {
             
             <button
               onClick={iniciarDesafio}
-              className="w-full rounded-lg bg-green-600 py-3 text-lg font-semibold text-white transition-all hover:bg-green-700 focus:ring-4 focus:ring-green-300"
+              className="w-full rounded-lg bg-[var(--success)] py-3 text-lg font-semibold text-white transition-all hover:bg-[var(--success)]/80"
             >
               Iniciar Desafio
             </button>
           </div>
         ) : (
           /* Tela do desafio em andamento */
-          <div className="rounded-xl bg-white p-6 shadow-lg">
+          <div className="rounded-xl bg-[var(--surface)] p-6 shadow-lg border border-[var(--border)]">
             {/* Progresso */}
             <div className="mb-6">
               <div className="flex justify-between">
-                <span className="text-sm font-medium text-gray-600">Questão {questoesRespondidas + 1} de 20</span>
-                <span className="text-sm font-medium text-gray-600">Corretas: {respostasCorretas}</span>
+                <span className="text-sm font-medium text-[var(--text)]">Questão {questoesRespondidas + 1} de 20</span>
+                <span className="text-sm font-medium text-[var(--text)]">Corretas: {respostasCorretas}</span>
               </div>
-              <div className="mt-2 h-2.5 w-full rounded-full bg-gray-200">
+              <div className="mt-2 h-2.5 w-full rounded-full bg-[var(--background)]">
                 <div
-                  className="h-2.5 rounded-full bg-indigo-600"
+                  className="h-2.5 rounded-full bg-[var(--primary)]"
                   style={{ width: `${(questoesRespondidas / 20) * 100}%` }}
                 ></div>
               </div>
@@ -385,14 +385,14 @@ export default function DesafioOperacoes() {
               <>
                 {/* Questão */}
                 <div 
-                  className="mb-8 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 p-8 text-center shadow-lg"
+                  className="mb-8 rounded-xl bg-gradient-to-r from-[var(--primary)] to-[var(--accent)] p-8 text-center shadow-lg"
                 >
                   <div className="mb-4 text-xl font-bold text-white md:text-2xl">
                     <span className="inline-block animate-fadeInUp transform transition-all">Quanto é</span>
                   </div>
                   <div className="flex flex-col items-center justify-center">
-                    <div className="mb-6 inline-block rounded-xl bg-white p-6 shadow-md">
-                      <span className="text-3xl font-bold text-gray-800 md:text-5xl">
+                    <div className="mb-6 inline-block rounded-xl bg-[var(--surface)] p-6 shadow-md">
+                      <span className="text-3xl font-bold text-[var(--text)] md:text-5xl">
                         {questaoAtual.num1} {questaoAtual.operacao} {questaoAtual.num2}
                       </span>
                     </div>
@@ -410,16 +410,16 @@ export default function DesafioOperacoes() {
                         ${
                           feedback 
                             ? opcao === questaoAtual.resposta
-                              ? 'bg-green-500 text-white'
-                              : 'bg-gray-200 text-gray-600'
-                            : 'bg-indigo-100 text-indigo-800 hover:bg-indigo-200'
+                              ? 'bg-[var(--success)] text-white'
+                              : 'bg-[var(--background)] text-gray-500'
+                            : 'bg-[var(--primary)]/20 text-[var(--text)] hover:bg-[var(--primary)]/30'
                         }
                       `}
                       disabled={feedback !== null}
                     >
                       {opcao}
                       {feedback && opcao === questaoAtual.resposta && (
-                        <span className="absolute inset-0 flex items-center justify-center bg-green-500 bg-opacity-20">
+                        <span className="absolute inset-0 flex items-center justify-center bg-[var(--success)] bg-opacity-20">
                           ✓
                         </span>
                       )}
@@ -431,7 +431,7 @@ export default function DesafioOperacoes() {
                 {feedback && (
                   <div className={`
                     mt-6 rounded-lg px-4 py-3 text-center text-lg font-bold
-                    ${feedback === 'correto' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}
+                    ${feedback === 'correto' ? 'bg-[var(--success)]/20 text-[var(--success)]' : 'bg-red-500/20 text-red-400'}
                   `}>
                     {feedback === 'correto' ? 'Resposta correta! 👍' : 'Resposta incorreta. 😢'}
                   </div>

@@ -120,10 +120,10 @@ function RegistroForm() {
   if (submitSuccess) {
     return (
       <div className="max-w-md mx-auto my-12 px-4">
-        <div className="card text-center">
-          <div className="text-[var(--success)] text-5xl mb-4">🎉</div>
+        <div className="card text-center bg-[var(--surface)]">
+          <div className="text-5xl mb-4">🎉</div>
           <h2 className="text-2xl font-bold mb-4 text-[var(--text)]">Registro Completo!</h2>
-          <p className="mb-6 text-gray-600">
+          <p className="mb-6 text-gray-300">
             Sua conta foi criada com sucesso. Você será redirecionado para o Dashboard em instantes.
           </p>
           <Link href="/dashboard" className="btn-primary block w-full">
@@ -139,9 +139,9 @@ function RegistroForm() {
       <h1 className="text-3xl font-bold text-center mb-8 text-[var(--text)]">Crie sua Conta</h1>
       
       {isConvite && (
-        <div className="mb-8 p-4 bg-[var(--accent)] bg-opacity-20 rounded-md text-center">
-          <h2 className="font-bold text-xl mb-2">Você foi convidado!</h2>
-          <p className="text-gray-700">
+        <div className="mb-8 p-4 bg-[var(--primary)]/20 rounded-md text-center border border-[var(--primary)]/30">
+          <h2 className="font-bold text-xl mb-2 text-[var(--text)]">Você foi convidado!</h2>
+          <p className="text-gray-300">
             Um professor convidou você para participar da plataforma Matemática Divertida.
             O nome da sua escola já foi preenchido automaticamente.
           </p>
@@ -182,63 +182,63 @@ function RegistroForm() {
           </div>
         </div>
         
-        <div className="card bg-white">
+        <div className="card bg-[var(--surface)]">
           <form onSubmit={handleSubmit(onSubmit)}>
             {submitError && (
-              <div className="mb-4 p-3 bg-red-100 text-red-700 rounded-md">
+              <div className="mb-4 p-3 bg-red-500/20 text-red-400 rounded-md border border-red-500/30">
                 {submitError}
               </div>
             )}
             
             <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-[var(--text)] mb-1">
                 Tipo de Usuário
               </label>
               <div className="flex space-x-4 flex-wrap">
-                <label className="flex items-center mb-2">
+                <label className="flex items-center mb-2 cursor-pointer">
                   <input
                     type="radio"
                     value="aluno"
                     {...register('tipo')}
-                    className="mr-2"
+                    className="mr-2 accent-[var(--primary)]"
                     disabled={isConvite && tipoParam !== 'aluno'}
                   />
                   <FaUserGraduate className="mr-1 text-[var(--primary)]" />
-                  Aluno
+                  <span className="text-[var(--text)]">Aluno</span>
                 </label>
-                <label className="flex items-center mb-2">
+                <label className="flex items-center mb-2 cursor-pointer">
                   <input
                     type="radio"
                     value="professor"
                     {...register('tipo')}
-                    className="mr-2"
+                    className="mr-2 accent-[var(--primary)]"
                     disabled={isConvite && tipoParam !== 'professor'}
                   />
                   <FaUserTie className="mr-1 text-[var(--primary)]" />
-                  Professor
+                  <span className="text-[var(--text)]">Professor</span>
                 </label>
                 {showAdminOption && (
-                  <label className="flex items-center mb-2">
+                  <label className="flex items-center mb-2 cursor-pointer">
                     <input
                       type="radio"
                       value="admin"
                       {...register('tipo')}
-                      className="mr-2"
+                      className="mr-2 accent-[var(--primary)]"
                     />
                     <FaCog className="mr-1 text-[var(--accent)]" />
-                    Administrador
+                    <span className="text-[var(--text)]">Administrador</span>
                   </label>
                 )}
               </div>
               {isConvite && (
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-gray-400 mt-1">
                   O tipo de usuário foi definido pelo convite e não pode ser alterado.
                 </p>
               )}
             </div>
             
             <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="nome">
+              <label className="block text-sm font-medium text-[var(--text)] mb-1" htmlFor="nome">
                 Nome Completo
               </label>
               <div className="relative">
@@ -249,17 +249,17 @@ function RegistroForm() {
                   id="nome"
                   type="text"
                   {...register('nome')}
-                  className="pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent"
+                  className="pl-10 w-full p-3 bg-[var(--background)] border border-[var(--border)] rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent text-[var(--text)] placeholder:text-gray-500"
                   placeholder={tipoUsuario === 'aluno' ? "Seu nome completo" : "Nome do professor"}
                 />
               </div>
               {errors.nome && (
-                <p className="text-red-500 text-sm mt-1">{errors.nome.message}</p>
+                <p className="text-red-400 text-sm mt-1">{errors.nome.message}</p>
               )}
             </div>
             
             <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="email">
+              <label className="block text-sm font-medium text-[var(--text)] mb-1" htmlFor="email">
                 Email
               </label>
               <div className="relative">
@@ -270,17 +270,17 @@ function RegistroForm() {
                   id="email"
                   type="email"
                   {...register('email')}
-                  className="pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent"
+                  className="pl-10 w-full p-3 bg-[var(--background)] border border-[var(--border)] rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent text-[var(--text)] placeholder:text-gray-500"
                   placeholder="seu.email@exemplo.com"
                 />
               </div>
               {errors.email && (
-                <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
+                <p className="text-red-400 text-sm mt-1">{errors.email.message}</p>
               )}
             </div>
             
             <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="escola">
+              <label className="block text-sm font-medium text-[var(--text)] mb-1" htmlFor="escola">
                 Escola
               </label>
               <div className="relative">
@@ -291,23 +291,23 @@ function RegistroForm() {
                   id="escola"
                   type="text"
                   {...register('escola')}
-                  className={`pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent ${isConvite ? 'bg-gray-50' : ''}`}
+                  className={`pl-10 w-full p-3 bg-[var(--background)] border border-[var(--border)] rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent text-[var(--text)] placeholder:text-gray-500 ${isConvite ? 'opacity-60' : ''}`}
                   placeholder="Nome da sua escola"
                   readOnly={isConvite}
                 />
               </div>
               {errors.escola && (
-                <p className="text-red-500 text-sm mt-1">{errors.escola.message}</p>
+                <p className="text-red-400 text-sm mt-1">{errors.escola.message}</p>
               )}
               {isConvite && (
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-gray-400 mt-1">
                   O nome da escola foi preenchido automaticamente pelo convite.
                 </p>
               )}
             </div>
             
             <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="senha">
+              <label className="block text-sm font-medium text-[var(--text)] mb-1" htmlFor="senha">
                 Senha
               </label>
               <div className="relative">
@@ -318,17 +318,17 @@ function RegistroForm() {
                   id="senha"
                   type="password"
                   {...register('senha')}
-                  className="pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent"
+                  className="pl-10 w-full p-3 bg-[var(--background)] border border-[var(--border)] rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent text-[var(--text)] placeholder:text-gray-500"
                   placeholder="Sua senha"
                 />
               </div>
               {errors.senha && (
-                <p className="text-red-500 text-sm mt-1">{errors.senha.message}</p>
+                <p className="text-red-400 text-sm mt-1">{errors.senha.message}</p>
               )}
             </div>
             
             <div className="mb-6">
-              <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="confirmarSenha">
+              <label className="block text-sm font-medium text-[var(--text)] mb-1" htmlFor="confirmarSenha">
                 Confirmar Senha
               </label>
               <div className="relative">
@@ -339,17 +339,17 @@ function RegistroForm() {
                   id="confirmarSenha"
                   type="password"
                   {...register('confirmarSenha')}
-                  className="pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent"
+                  className="pl-10 w-full p-3 bg-[var(--background)] border border-[var(--border)] rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent text-[var(--text)] placeholder:text-gray-500"
                   placeholder="Confirme sua senha"
                 />
               </div>
               {errors.confirmarSenha && (
-                <p className="text-red-500 text-sm mt-1">{errors.confirmarSenha.message}</p>
+                <p className="text-red-400 text-sm mt-1">{errors.confirmarSenha.message}</p>
               )}
             </div>
             
             <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="codigo-secreto">
+              <label className="block text-sm font-medium text-[var(--text)] mb-1" htmlFor="codigo-secreto">
                 Código de Acesso (opcional)
               </label>
               <div className="relative">
@@ -361,11 +361,11 @@ function RegistroForm() {
                   type="text"
                   value={codigoSecreto}
                   onChange={verificarCodigoSecreto}
-                  className="pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent"
+                  className="pl-10 w-full p-3 bg-[var(--background)] border border-[var(--border)] rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent text-[var(--text)] placeholder:text-gray-500"
                   placeholder="Digite o código de acesso especial (se tiver)"
                 />
               </div>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-gray-400 mt-1">
                 Se você possui um código de acesso especial, digite-o aqui.
               </p>
             </div>

@@ -6,10 +6,9 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { FaEnvelope, FaLock } from 'react-icons/fa';
+import { FaEnvelope, FaLock, FaRocket } from 'react-icons/fa';
 import { useAuth } from '@/context/AuthContext';
 
-// Schema de validação
 const loginSchema = z.object({
   email: z.string().email('Email inválido'),
   senha: z.string().min(1, 'Senha é obrigatória'),
@@ -25,112 +24,117 @@ export default function Login() {
 
   const { register, handleSubmit, formState: { errors } } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
-    defaultValues: {
-      lembrar: false
-    }
+    defaultValues: { lembrar: false }
   });
 
   const onSubmit = async (data: LoginFormData) => {
     setLoginError('');
-    
     try {
       await login(data.email, data.senha);
       router.push('/dashboard');
     } catch (error) {
-      console.error('Erro ao fazer login:', error);
       setLoginError('Email ou senha incorretos. Por favor, tente novamente.');
     }
   };
 
   return (
-    <div className="max-w-md mx-auto my-12 px-4">
-      <div className="card">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-[var(--text)]">Entrar</h1>
-          <p className="text-gray-600 mt-2">Acesse sua conta para começar</p>
-        </div>
-        
-        {loginError && (
-          <div className="mb-6 p-3 bg-red-100 text-red-700 rounded-md">
-            {loginError}
-          </div>
-        )}
-        
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="email">
-              Email
-            </label>
-            <div className="relative">
-              <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
-                <FaEnvelope />
-              </div>
-              <input
-                id="email"
-                type="email"
-                {...register('email')}
-                className="pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent"
-                placeholder="seu.email@exemplo.com"
-              />
+    <div className="min-h-[80vh] flex items-center justify-center px-4">
+      <div className="w-full max-w-md">
+        <div className="card glow-primary p-8">
+          <div className="text-center mb-8">
+            <div className="w-16 h-16 bg-gradient-to-br from-[var(--primary)] to-[var(--purple)] rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <FaRocket className="text-white text-2xl" />
             </div>
-            {errors.email && (
-              <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
-            )}
+            <h1 className="text-3xl font-bold text-white">Bem-vindo de volta!</h1>
+            <p className="text-[var(--text-muted)] mt-2">Entre na sua conta para continuar</p>
           </div>
           
-          <div className="mb-6">
-            <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="senha">
-              Senha
-            </label>
-            <div className="relative">
-              <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
-                <FaLock />
-              </div>
-              <input
-                id="senha"
-                type="password"
-                {...register('senha')}
-                className="pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent"
-                placeholder="Sua senha"
-              />
+          {loginError && (
+            <div className="mb-6 p-3 bg-red-500/20 text-red-400 rounded-lg border border-red-500/30">
+              {loginError}
             </div>
-            {errors.senha && (
-              <p className="text-red-500 text-sm mt-1">{errors.senha.message}</p>
-            )}
-          </div>
+          )}
           
-          <div className="flex items-center justify-between mb-6">
-            <label className="flex items-center">
-              <input
-                type="checkbox"
-                {...register('lembrar')}
-                className="mr-2"
-              />
-              <span className="text-sm text-gray-600">Lembrar de mim</span>
-            </label>
-            <Link href="/recuperar-senha" className="text-sm text-[var(--primary)] hover:underline">
-              Esqueceu a senha?
-            </Link>
-          </div>
+          <form onSubmit={handleSubmit(onSubmit)}>
+            <div className="mb-5">
+              <label className="block text-sm font-medium text-[var(--text-muted)] mb-2" htmlFor="email">
+                Email
+              </label>
+              <div className="relative">
+                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]">
+                  <FaEnvelope />
+                </div>
+                <input
+                  id="email"
+                  type="email"
+                  {...register('email')}
+                  className="pl-10 w-full p-3 bg-[var(--background-light)] border border-gray-700 rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent text-white"
+                  placeholder="seu.email@exemplo.com"
+                />
+              </div>
+              {errors.email && (
+                <p className="text-red-400 text-sm mt-1">{errors.email.message}</p>
+              )}
+            </div>
+            
+            <div className="mb-6">
+              <label className="block text-sm font-medium text-[var(--text-muted)] mb-2" htmlFor="senha">
+                Senha
+              </label>
+              <div className="relative">
+                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]">
+                  <FaLock />
+                </div>
+                <input
+                  id="senha"
+                  type="password"
+                  {...register('senha')}
+                  className="pl-10 w-full p-3 bg-[var(--background-light)] border border-gray-700 rounded-lg focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent text-white"
+                  placeholder="••••••••"
+                />
+              </div>
+              {errors.senha && (
+                <p className="text-red-400 text-sm mt-1">{errors.senha.message}</p>
+              )}
+            </div>
+            
+            <div className="flex items-center justify-between mb-6">
+              <label className="flex items-center">
+                <input
+                  type="checkbox"
+                  {...register('lembrar')}
+                  className="mr-2 rounded bg-[var(--background-light)] border-gray-700 text-[var(--primary)]"
+                />
+                <span className="text-sm text-[var(--text-muted)]">Lembrar de mim</span>
+              </label>
+              <Link href="/recuperar-senha" className="text-sm text-[var(--primary)] hover:underline">
+                Esqueceu a senha?
+              </Link>
+            </div>
+            
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="btn-primary w-full flex items-center justify-center py-3"
+            >
+              {isLoading ? (
+                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+              ) : (
+                <>Entrar</>
+              )}
+            </button>
+          </form>
           
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="btn-primary w-full flex items-center justify-center"
-          >
-            {isLoading ? 'Entrando...' : 'Entrar'}
-          </button>
-        </form>
-        
-        <div className="mt-8 text-center">
-          <p className="text-gray-600">
-            Não tem uma conta?{' '}
-            <Link href="/registro" className="text-[var(--primary)] font-medium hover:underline">
-              Cadastre-se agora
-            </Link>
-          </p>
+          <div className="mt-8 text-center">
+            <p className="text-[var(--text-muted)]">
+              Não tem uma conta?{' '}
+              <Link href="/registro" className="text-[var(--primary)] font-medium hover:underline">
+                Cadastre-se agora
+              </Link>
+            </p>
+          </div>
         </div>
       </div>
     </div>
   );
-} 
+}
